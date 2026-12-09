@@ -12,7 +12,7 @@ A personal assistant Telegram bot built on [aiogram](https://docs.aiogram.dev/) 
 | `/douban [movies\|books]` | New and upcoming movies and trending books on [Douban](https://m.douban.com/) |
 | `/cashback` | Chase Freedom Flex and Discover it 5% categories for this and next quarter |
 | `/flight` | Current Alaska Airlines fare sale and Global Getaways |
-| `/tennis` | Current and upcoming tennis registration at Amy Yee and Sand Point |
+| `/tennis` | Current and upcoming tennis registration at Amy Yee, Sand Point and Robinswood |
 | `/event` | Beyond Wonderland at The Gorge passes with their lowest prices, and Coachella festival pass status |
 | `/start`, `/help` | Show your chat id; list commands |
 
@@ -46,7 +46,7 @@ src/nano_bot/
     douban.py      # Douban new + upcoming movies, books
     cashback.py    # Chase + Discover 5% calendars
     alaska.py      # Alaska fare sales + Global Getaways
-    tennis.py      # Amy Yee + Sand Point tennis registration
+    tennis.py      # Amy Yee, Sand Point + Robinswood tennis registration
     wonderland.py  # Beyond Wonderland at The Gorge passes
     coachella.py   # Coachella festival pass registration + sales
     _retry.py      # shared retry helpers

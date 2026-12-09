@@ -71,8 +71,14 @@ does not run lint, typecheck, or tests.
   ActiveNet has shown; Tennis Center Sand Point's session table on its Adults
   page, read from the site's WordPress REST API
   (`/wp-json/wp/v2/pages?slug=adults`), `Standard Annual` row and both adult
-  columns, dates without a year placed in the year nearest today; unknown
-  layouts raise `UnrecognizedPageError`),
+  columns, dates without a year placed in the year nearest today; Robinswood
+  Tennis Center's Adult Tennis sessions from Bellevue's CivicRec catalog, whose
+  JSON endpoints need the checkout key embedded in the catalog page under the
+  same session cookie, read from each session's resident registration line
+  (`Opens on Feb 22 - 12:00 PM`, or the start of a `Dec 7 Noon-…` window) and
+  grouped by opening time under their season names; each center supplies an
+  async `read` returning `(term, opens_at)` pairs; unknown layouts raise
+  `UnrecognizedPageError`),
   `services/wonderland.py` (Beyond Wonderland at The Gorge passes on the Front
   Gate storefront: each listing's name and link plus its on-sale date and time,
   which are Pacific data attributes; the "no items on sale" notice means

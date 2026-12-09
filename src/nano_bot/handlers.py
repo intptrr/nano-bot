@@ -46,7 +46,7 @@ HELP_TEXT = (
     "/douban [movies|books] — new and upcoming Douban movies, and monthly books\n"
     "/cashback — Chase and Discover 5% categories (this and next quarter)\n"
     "/flight — Alaska fare sales and Global Getaways right now\n"
-    "/tennis — adult tennis registration dates (Amy Yee, Sand Point)\n"
+    "/tennis — adult tennis registration dates (Amy Yee, Sand Point, Robinswood)\n"
     "/event — Beyond Wonderland and Coachella passes right now\n"
     "/help — list commands"
 )
