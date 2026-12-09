@@ -6,9 +6,11 @@ Personal-assistant Telegram bot (aiogram v3, async). Long-polling only; no inbou
 
 - `uv sync` — install deps (managed by uv; **requires Python >=3.14**).
 - `uv run nano-bot` — run the bot (equivalently `uv run python -m nano_bot`).
-- `uv run ruff check .` / `uv run ruff format .` — lint/format. Ruff is the
-  formatter/linter but is **not** configured in `pyproject.toml` and **not**
-  enforced in CI; run it manually before committing.
+- `uvx ruff check .` / `uvx ruff format .` — lint/format. Ruff is the
+  formatter/linter but is **not** a project dependency (so `uv run ruff` fails),
+  **not** configured in `pyproject.toml` (its default rules apply, and they
+  change between releases) and **not** enforced in CI; run it manually before
+  committing.
 
 There is **no test suite**. CI (`.github/workflows/ci.yml`) builds the Docker
 image on PRs to `main` and imports `nano_bot.app` inside it as a smoke test; it

@@ -133,7 +133,8 @@ async def fetch_quotes(symbols: list[str]) -> list[Quote]:
             try:
                 q = _fetch_one(sym)
             except Exception:
-                q = None
+                logger.exception("Quote for %s failed", sym)
+                continue
             if q is not None:
                 out.append(q)
         return out

@@ -7,9 +7,6 @@ import logging
 import random
 import time
 from collections.abc import Awaitable, Callable
-from typing import TypeVar
-
-T = TypeVar("T")
 
 DEFAULT_MAX_ATTEMPTS = 4
 DEFAULT_INITIAL_BACKOFF = 2.0
@@ -40,7 +37,7 @@ def _log_retry(
     )
 
 
-async def retry_async(
+async def retry_async[T](
     func: Callable[[], Awaitable[T]],
     *,
     logger: logging.Logger,
@@ -65,7 +62,7 @@ async def retry_async(
     raise RuntimeError("unreachable")  # pragma: no cover
 
 
-def retry_sync(
+def retry_sync[T](
     func: Callable[[], T],
     *,
     logger: logging.Logger,

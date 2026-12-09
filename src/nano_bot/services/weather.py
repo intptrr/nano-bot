@@ -185,15 +185,9 @@ async def fetch_daily_forecast(city: str) -> DailyForecast:
         "longitude": location.longitude,
         "timezone": location.timezone,
         "forecast_days": 1,
-        "daily": ",".join(
-            [
-                "weather_code",
-                "temperature_2m_min",
-                "temperature_2m_max",
-                "precipitation_sum",
-                "precipitation_probability_max",
-                "wind_speed_10m_max",
-            ]
+        "daily": (
+            "weather_code,temperature_2m_min,temperature_2m_max,"
+            "precipitation_sum,precipitation_probability_max,wind_speed_10m_max"
         ),
     }
     data = await _get_json(API_URL, params, description="Open-Meteo forecast")
