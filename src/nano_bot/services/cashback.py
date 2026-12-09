@@ -3,7 +3,9 @@
 Both sources are the issuers' own public calendars rather than documented APIs,
 so either may change without notice: Chase's is the calendar section of the
 Freedom Flex product page, Discover's is the JSON feed behind its cashback
-calendar page.
+calendar page. Chase serves either of two versions of its page per request, the
+older one or a redesign that marks the calendar with data-slot attributes, so
+both layouts are read.
 """
 
 from __future__ import annotations
@@ -13,8 +15,10 @@ import html
 import json
 import logging
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from itertools import chain
 
 import aiohttp
 from bs4 import BeautifulSoup, Tag
@@ -40,6 +44,7 @@ _HEADERS = {
 }
 
 _CHASE_QUARTERS = {"JAN-MAR": 1, "APR-JUN": 2, "JUL-SEP": 3, "OCT-DEC": 4}
+_CHASE_SLOT = '[data-slot="freedom-flex-calendar-{}"]'
 
 _TAG = re.compile(r"<[^>]+>")
 
@@ -158,12 +163,14 @@ def _require_quarters(calendar: Calendar, description: str) -> Calendar:
     return calendar
 
 
-def _chase_quarter(heading: Tag) -> Quarter | None:
-    number = _CHASE_QUARTERS.get(heading.get_text(strip=True).upper())
-    year = heading.find_next_sibling("p")
-    if number is None or year is None or not year.get_text(strip=True).isdigit():
+def _chase_quarter(months: Tag | None, year: Tag | None) -> Quarter | None:
+    if months is None or year is None:
         return None
-    return Quarter(int(year.get_text(strip=True)), number)
+    number = _CHASE_QUARTERS.get(months.get_text(strip=True).upper())
+    year_text = year.get_text(strip=True)
+    if number is None or not year_text.isdigit():
+        return None
+    return Quarter(int(year_text), number)
 
 
 def _chase_category(item: Tag) -> str | None:
@@ -173,22 +180,46 @@ def _chase_category(item: Tag) -> str | None:
         noise.decompose()
     for line_break in item.find_all("br"):
         line_break.replace_with(" ")
+    for note in item.select(_CHASE_SLOT.format("category-note")):
+        note.insert_before(" ")
     text = " ".join(item.get_text().split())
     if not text or text.lower() == "coming soon":
         return None
     return text
 
 
+def _chase_wrapper_quarters(
+    soup: BeautifulSoup,
+) -> Iterator[tuple[Quarter | None, list[Tag]]]:
+    for heading in soup.select(".cmp-calendar-wrapper h2"):
+        items = heading.find_next_sibling("ul")
+        yield (
+            _chase_quarter(heading, heading.find_next_sibling("p")),
+            items.find_all("li") if items else [],
+        )
+
+
+def _chase_slot_quarters(
+    soup: BeautifulSoup,
+) -> Iterator[tuple[Quarter | None, list[Tag]]]:
+    for block in soup.select(_CHASE_SLOT.format("quarter")):
+        yield (
+            _chase_quarter(
+                block.select_one(_CHASE_SLOT.format("quarter-months")),
+                block.select_one(_CHASE_SLOT.format("quarter-year")),
+            ),
+            block.select(_CHASE_SLOT.format("category")),
+        )
+
+
 def _parse_chase_calendar(page: str) -> Calendar:
     calendar: Calendar = {}
     soup = BeautifulSoup(page, "html.parser")
-    for heading in soup.select(".cmp-calendar-wrapper h2"):
-        quarter = _chase_quarter(heading)
-        items = heading.find_next_sibling("ul")
-        if quarter is None or items is None:
-            continue
-        categories = tuple(filter(None, map(_chase_category, items.find_all("li"))))
-        if categories:
+    for quarter, items in chain(
+        _chase_wrapper_quarters(soup), _chase_slot_quarters(soup)
+    ):
+        categories = tuple(filter(None, map(_chase_category, items)))
+        if quarter is not None and categories:
             calendar[quarter] = CardBonus(card=CHASE, categories=categories)
     return calendar
 

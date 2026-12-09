@@ -62,7 +62,9 @@ does not run lint, typecheck, or tests.
   想看, and monthly hot books; re-releases are dropped by the production year
   that starts each card subtitle),
   `services/cashback.py` (Chase Freedom Flex page + Discover calendar JSON;
-  both undocumented, parsed best-effort),
+  both undocumented, parsed best-effort; Chase serves its page per request as
+  either the older `.cmp-calendar-wrapper` layout or a redesign marked with
+  `data-slot="freedom-flex-calendar-…"` attributes, and both are read),
   `services/alaska.py` (Alaska fare sale + Global Getaways pages, Next.js apps
   read from their `__NEXT_DATA__` JSON as well as the visible HTML, whose
   fallback idle message can show while a promotion is live; parsed
