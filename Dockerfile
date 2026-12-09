@@ -12,12 +12,12 @@ WORKDIR /app
 # Install dependencies first (better layer caching). Only lockfile + manifest.
 COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-install-project --no-dev
+    uv sync --locked --no-install-project --no-dev
 
 # Now copy the source and install the project itself.
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev
+    uv sync --locked --no-dev
 
 # --- Stage 2: minimal runtime ---
 FROM python:3.14-slim-bookworm AS runtime

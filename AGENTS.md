@@ -106,6 +106,10 @@ does not run lint, typecheck, or tests.
   The job fails, printing the container's last log lines, if it isn't running
   without restarts 20 s later.
   Prod `.env` lives in the `ENV_FILE` GitHub environment secret, not the repo.
+- The image installs exactly what `uv.lock` pins, and its `uv sync --locked`
+  fails the build (and so CI) if the lock is out of date with
+  `pyproject.toml`: run `uv lock` after editing dependencies. Dependabot uses
+  the `uv` ecosystem so its PRs update both files.
 - The Dockerfile's builder (`ghcr.io/astral-sh/uv:python3.X-bookworm-slim`) and
   runtime (`python:3.X-slim-bookworm`) must use the same Python version: the
   virtualenv is built in one and copied into the other. Dependabot ignores
