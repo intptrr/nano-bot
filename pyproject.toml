@@ -3,13 +3,13 @@ name = "nano-bot"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "aiogram>=3.31.0",
+    "aiogram>=3.34.0",
     "aiohttp>=3.14.5",
-    "apscheduler>=3.11.3",
+    "apscheduler>=3.11.4",
     "beautifulsoup4>=4.15.0",
     "python-dotenv>=1.2.4",
     "tzdata>=2026.6",
-    "yfinance>=1.8.0",
+    "yfinance>=1.9.0",
 ]
 
 [project.scripts]
