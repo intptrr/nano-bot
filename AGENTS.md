@@ -16,6 +16,15 @@ There is **no test suite**. CI (`.github/workflows/ci.yml`) builds the Docker
 image on PRs to `main` and imports `nano_bot.app` inside it as a smoke test; it
 does not run lint, typecheck, or tests.
 
+Once that build passes on a Dependabot PR, a second job approves and
+squash-merges patch and minor updates (Dependabot groups the `uv` ones into one
+PR), then dispatches `deploy.yml`. Merges made with `GITHUB_TOKEN` don't
+trigger `push`, so that dispatch is the only thing deploying them; keep it.
+Approving needs the repo setting "Allow GitHub Actions to create and approve
+pull requests". Majors stay manual, and so in practice do GitHub Actions bumps:
+actions are pinned to major tags, and `GITHUB_TOKEN` can't merge PRs that edit
+workflows anyway.
+
 ## Layout
 
 `src/nano_bot/` (package boundary set in `pyproject.toml` hatch wheel config):
